@@ -1,0 +1,33 @@
+name: Deploy Pipeline
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy-staging:
+    runs-on: ubuntu-latest
+    environment: staging
+    steps:
+      - name: Deploy to staging
+        run: |
+          echo "Deploying to staging..."
+          echo "Using API_KEY length: ${#TEST_API_KEY}"
+        env:
+          TEST_API_KEY: ${{ secrets.TEST_API_KEY }}
+
+  deploy-production:
+    needs: deploy-staging
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: Deploy to production
+        run: |
+          echo "Deploying to production..."
+          echo "Using DB_PASSWORD length: ${#DB_PASSWORD}"
+        env:
+          DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
