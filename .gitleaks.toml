@@ -1,0 +1,22 @@
+# Configuration Gitleaks pour ce projet
+
+[extend]
+# Hériter des règles par défaut
+useDefault = true
+
+# Fichiers à ignorer
+[allowlist]
+paths = [
+  '''\.example\.js$''',
+  '''\.example\.json$''',
+  '''package-lock\.json''',
+  '''yarn\.lock''',
+  '''test/.*'''
+]
+
+# Règles personnalisées
+[[rules]]
+id = "custom-internal-token"
+description = "Token interne de l'application"
+regex = '''ENI_TOKEN_[a-zA-Z0-9]{32}'''
+entropy = 3.5
